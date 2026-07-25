@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso alumnos · Fernando Martínez Coach</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/acceso.css">
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="logo">
+    <img src="assets/logo.png" alt="Chacho Entrenador Personal">
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="membresia.html">Membresías</a></li>
+  </ul>
+</nav>
+
+<div class="acceso-wrap">
+  <div class="acceso-card">
+    <div class="section-tag">Área privada</div>
+    <h1>Acceso alumnos</h1>
+    <p class="acceso-sub">Ingresá con el usuario y contraseña que te compartimos por WhatsApp.</p>
+
+    <div class="acceso-error" id="loginError"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="tu@email.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Contraseña</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-acceso" id="loginBtn">Ingresar</button>
+    </form>
+
+    <p class="acceso-help">
+      ¿Todavía no sos miembro? <a href="membresia.html">Conocé la membresía</a><br>
+      ¿Ya pagaste pero no tenés tus datos? Escribinos por
+      <a href="https://api.whatsapp.com/send?phone=5491112345678&text=Hola%2C%20ya%20pagu%C3%A9%20mi%20membres%C3%ADa%20y%20necesito%20mi%20usuario%20y%20contrase%C3%B1a." target="_blank" rel="noopener">WhatsApp</a>.
+    </p>
+  </div>
+</div>
+
+<!-- Firebase (Authentication) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('loginError');
+  const btn = document.getElementById('loginBtn');
+
+  // Si ya hay una sesión activa, mandamos directo al área privada
+  firebase.auth().onAuthStateChanged(function (user) {
+    if (user) window.location.href = 'entrenamientos.html';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.classList.remove('active');
+    btn.disabled = true;
+    btn.textContent = 'Ingresando...';
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    firebase.auth().signInWithEmailAndPassword(email, password)
+      .then(function () {
+        window.location.href = 'entrenamientos.html';
+      })
+      .catch(function (err) {
+        let msg = 'No pudimos iniciar sesión. Verificá tus datos.';
+        if (err.code === 'auth/invalid-email') msg = 'El email no es válido.';
+        if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+          msg = 'Email o contraseña incorrectos.';
+        }
+        errorBox.textContent = msg;
+        errorBox.classList.add('active');
+        btn.disabled = false;
+        btn.textContent = 'Ingresar';
+      });
+  });
+</script>
+
+</body>
+</html>
