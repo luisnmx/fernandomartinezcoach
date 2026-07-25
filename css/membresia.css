@@ -1,0 +1,104 @@
+/* ── ESTILOS PROPIOS DE LA PÁGINA DE MEMBRESÍA (no toca styles.css) ── */
+
+.membresia-hero {
+  padding: calc(var(--nav-h) + 3rem) clamp(1.5rem, 8vw, 8rem) 3rem;
+  text-align: center;
+}
+
+.membresia-hero .section-title { margin: 0 auto 1rem; }
+.membresia-hero .section-desc { margin: 0 auto; max-width: 560px; }
+
+/* Grilla de membresías (soporta 1 o 2 cards, centrada) */
+.single-plan-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem clamp(1.5rem, 8vw, 8rem) 5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.single-plan-wrap .plan-card {
+  width: 100%;
+}
+
+/* ── GALERÍA DE FOTOS ─────────────────────────────────── */
+#galeria {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.gallery-header { text-align: center; margin-bottom: 3rem; }
+.gallery-header .section-desc { margin: 0 auto; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+/* Placeholder visual mientras no hay foto cargada.
+   Cuando reemplaces el src de la <img>, este bloque queda oculto detrás. */
+.gallery-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .8rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.gallery-placeholder svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--muted);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* Foto de portada del coach (hero) */
+.coach-photo-wrap {
+  max-width: 420px;
+  margin: 0 auto 3rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  background: var(--bg3);
+  position: relative;
+}
+
+.coach-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
